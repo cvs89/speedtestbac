@@ -1,0 +1,12 @@
+{
+  "name": "speedtest-backend",
+  "version": "1.0.0",
+  "description": "Backend service for speed testing using Lighthouse",
+  "main": "main.py",
+  "scripts": {
+    "install-lighthouse": "npm install"
+  },
+  "dependencies": {
+    "lighthouse": "^12.8.2"
+  }
+}

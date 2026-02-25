@@ -10,8 +10,7 @@ from urllib.parse import urlparse
 app = FastAPI()
 
 BACKEND_DIR = Path(__file__).resolve().parent
-FRONTEND_DIR = BACKEND_DIR.parent / "frontend"
-LIGHTHOUSE_CLI_PATH = FRONTEND_DIR / "node_modules" / "lighthouse" / "cli" / "index.js"
+LIGHTHOUSE_CLI_PATH = BACKEND_DIR / "node_modules" / "lighthouse" / "cli" / "index.js"
 
 # Add CORS middleware
 app.add_middleware(
@@ -31,8 +30,8 @@ async def run_lighthouse(url: str, form_factor: str):
         raise HTTPException(
             status_code=500,
             detail=(
-                "Lighthouse CLI not found. Install frontend dependencies with "
-                "`npm install` in the frontend directory."
+                "Lighthouse CLI not found. Install backend dependencies with "
+                "`npm install` in the backend directory."
             ),
         )
 
@@ -48,6 +47,7 @@ async def run_lighthouse(url: str, form_factor: str):
         "--output=json",
         "--quiet",
         "--chrome-flags=--headless",
+        "--chrome-path=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         *device_flags,
     ]
     try:
@@ -56,7 +56,7 @@ async def run_lighthouse(url: str, form_factor: str):
             command,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            cwd=str(FRONTEND_DIR),
+            cwd=str(BACKEND_DIR),
             check=False,
         )
     except FileNotFoundError:
