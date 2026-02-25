@@ -47,7 +47,7 @@ async def run_lighthouse(url: str, form_factor: str):
         "--output=json",
         "--quiet",
         "--chrome-flags=--headless",
-        "--chrome-path=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "--chrome-path=/usr/bin/google-chrome",
         *device_flags,
     ]
     try:

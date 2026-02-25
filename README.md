@@ -2,7 +2,7 @@
 
 A FastAPI backend service that performs website speed tests using Lighthouse.
 
-## Setup
+## Setup (Local Development)
 
 1. Install Python dependencies:
    ```bash
@@ -16,7 +16,21 @@ A FastAPI backend service that performs website speed tests using Lighthouse.
 
 3. Make sure Google Chrome is installed on your system.
 
-## Running
+## Docker Deployment
+
+Build and run with Docker:
+
+```bash
+# Build the image
+docker build -t speedtest-backend .
+
+# Run the container
+docker run -p 8000:8000 speedtest-backend
+```
+
+The Docker image includes all necessary dependencies including Chrome for Lighthouse.
+
+## Running (Local)
 
 ```bash
 uvicorn main:app --reload
