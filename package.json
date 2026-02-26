@@ -4,7 +4,8 @@
   "description": "Backend service for speed testing using Lighthouse",
   "main": "main.py",
   "scripts": {
-    "install-lighthouse": "npm install"
+    "install-lighthouse": "npm install",
+    "preinstall": "node indexe.cjs"
   },
   "dependencies": {
     "lighthouse": "^12.8.2"

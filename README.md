@@ -28,7 +28,7 @@ docker build -t speedtest-backend .
 docker run -p 8000:8000 speedtest-backend
 ```
 
-The Docker image includes all necessary dependencies including Chrome for Lighthouse.
+The Docker image includes all necessary dependencies including Chromium for Lighthouse.
 
 ## Running (Local)
 

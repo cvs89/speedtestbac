@@ -12,11 +12,9 @@ RUN apt-get update && apt-get install -y \
 RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
     && apt-get install -y nodejs
 
-# Install Google Chrome
-RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
-    && echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list \
-    && apt-get update \
-    && apt-get install -y google-chrome-stable \
+# Install Chromium instead of Google Chrome
+RUN apt-get update && apt-get install -y \
+    chromium \
     && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
@@ -32,6 +30,10 @@ RUN npm install
 
 # Copy application code
 COPY main.py .
+
+# Set environment variables for Chromium
+ENV CHROME_PATH=/usr/bin/chromium
+ENV CHROME_BIN=/usr/bin/chromium
 
 # Create a non-root user
 RUN useradd --create-home --shell /bin/bash app \
